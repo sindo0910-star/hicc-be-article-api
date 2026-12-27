@@ -1,0 +1,87 @@
+{
+  "info": {
+    "name": "HICC 2026 동계방학 — BE 뉴스 기사 API",
+    "description": "백엔드 개인과제 REST API 호출 예제 (정답 코드는 포함되지 않음)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    },
+    {
+      "key": "articleId",
+      "value": "1"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. 전체 기사 목록",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/articles"
+      }
+    },
+    {
+      "name": "2. 기사 생성",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/articles",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"혼자 만드는 서비스에서 함께 만드는 소프트웨어로\",\n  \"content\": \"동아리 프로젝트 대회의 기획과 협업 과정에 관한 기사입니다.\",\n  \"author\": \"HICC 편집부\",\n  \"category\": \"TECH\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "3. 기사 단건 조회",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/articles/{{articleId}}"
+      }
+    },
+    {
+      "name": "4. 기사 수정",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/articles/{{articleId}}",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"수정한 기사 제목\",\n  \"content\": \"수정한 기사 본문입니다.\",\n  \"author\": \"HICC 편집부\",\n  \"category\": \"CULTURE\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "5. 기사 삭제",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": "{{baseUrl}}/api/articles/{{articleId}}"
+      }
+    }
+  ]
+}
